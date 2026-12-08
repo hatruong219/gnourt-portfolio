@@ -11,13 +11,11 @@ const nextConfig: NextConfig = {
     ignoreDuringBuilds: false,
   },
   async redirects() {
-    return [{ source: "/about", destination: "/", permanent: true }];
-  },
-  // /youtube: trình nghe nhạc cá nhân chạy trên Máy trạm, mở ra ngoài bằng Tailscale Funnel
-  async rewrites() {
     return [
-      { source: "/youtube", destination: `${MUSIC_ORIGIN}/` },
-      { source: "/youtube/:path*", destination: `${MUSIC_ORIGIN}/:path*` },
+      { source: "/about", destination: "/", permanent: true },
+      // /youtube: trình nghe nhạc cá nhân chạy trên Máy trạm (Tailscale Funnel), có mật khẩu
+      { source: "/youtube", destination: `${MUSIC_ORIGIN}/`, permanent: false },
+      { source: "/youtube/:path*", destination: `${MUSIC_ORIGIN}/:path*`, permanent: false },
     ];
   },
   webpack: (config) => {
