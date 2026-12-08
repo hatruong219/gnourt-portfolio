@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 import { build } from "velite";
 
+const MUSIC_ORIGIN = "https://may-tram.tail6ac4bf.ts.net";
+
 const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: false,
@@ -10,6 +12,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [{ source: "/about", destination: "/", permanent: true }];
+  },
+  // /youtube: trình nghe nhạc cá nhân chạy trên Máy trạm, mở ra ngoài bằng Tailscale Funnel
+  async rewrites() {
+    return [
+      { source: "/youtube", destination: `${MUSIC_ORIGIN}/` },
+      { source: "/youtube/:path*", destination: `${MUSIC_ORIGIN}/:path*` },
+    ];
   },
   webpack: (config) => {
     config.plugins.push(new VeliteWebpackPlugin());
